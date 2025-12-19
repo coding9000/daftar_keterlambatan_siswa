@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Keterlambatan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Tambahkan library SheetJS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <h1>Form Daftar Keterlambatan</h1>
+
+  <!-- Bagian 1: Data Umum -->
+  <section>
+    <h2>Data Umum</h2>
+    <p>Jam: <span id="jam"></span></p>
+    <p>Tanggal: <span id="tanggal"></span></p>
+    <p>Hari: <span id="hari"></span></p>
+    <label>Nama Petugas: <input type="text" id="petugas"></label><br>
+    <label>Cuaca Hari Ini:
+      <select id="cuaca">
+        <option value="terang">Terang</option>
+        <option value="mendung">Mendung</option>
+        <option value="hujan">Hujan</option>
+      </select>
+    </label>
+  </section>
+
+  <!-- Bagian 2: Data Siswa -->
+  <section>
+    <h2>Data Siswa</h2>
+    <label>No. Otomatis: <span id="nomor">1</span></label><br>
+    <label>Nama Siswa: <input type="text" id="namaSiswa"></label><br>
+    <label>Kelas:
+      <select id="kelas">
+        <option value="X">X</option>
+        <option value="XI">XI</option>
+        <option value="XII">XII</option>
+      </select>
+    </label><br>
+    <label>Jam Masuk: <input type="time" id="jamMasuk"></label><br>
+    <label>Aksesoris:
+      <select id="aksesoris">
+        <option value="lengkap">Lengkap</option>
+        <option value="tidak">Tidak Lengkap</option>
+      </select>
+    </label>
+  </section>
+
+ <!-- Bagian 3: Rekap Hasil -->
+<section>
+  <h2>Rekap Nilai Pelanggaran</h2>
+  <!-- Tombol di kanan atas -->
+  <div style="text-align:right; margin-bottom:10px;">
+    <button onclick="exportExcel()">Export ke Excel</button>
+  
+   <!-- <button onclick="uploadDrive()">Upload ke Google Drive</button> -->
+    <button onclick="bersihkanHasil()">Bersihkan Hasil</button>
+  </div>
+
+  <button onclick="hitungNilai()">Tambah ke Rekap</button>
+  <table id="rekapTable" border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Jam</th>
+        <th>Tanggal</th>
+        <th>Hari</th>
+        <th>Petugas</th>
+        <th>Cuaca</th>
+        <th>Nama Siswa</th>
+        <th>Kelas</th>
+        <th>Lama Keterlambatan</th>
+        <th>Aksesoris</th>
+        <th>Total Nilai</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Data siswa akan ditambahkan di sini -->
+    </tbody>
+  </table>
+</section>
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>
